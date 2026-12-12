@@ -24,6 +24,30 @@
           "value": "该目标明确临界带和所有数域的量词，可用同一个命题验证肯定或否定答案。"
         }
       },
+      "review": {
+        "boundary_cases": "The open critical strip excludes both vertical boundary lines. In particular, the pole at the point one is never evaluated by the zero test. The holomorphy condition still includes every other point of real part one. Both continuation conditions leave the assigned value at the pole free.",
+        "correspondence": {
+          "conclusion": "Every such zero has real part one half, with no condition on its imaginary part or multiplicity.",
+          "correspondence": "Universally close the field parameter in extended_riemann_hypothesis and unfold ExtendedRiemannHypothesis and IsDedekindZeta. The resulting quantifiers, conjunction and implications are the ones in wishpool_target_prop. The explicit real type annotation on one half agrees with the real-valued real part.",
+          "definitions": "Mathlib's NumberField class specifies characteristic zero and finite dimension over the rationals. Its Dedekind zeta series counts integral ideals by absolute norm. The candidate represents the analytic continuation by a complex function that is holomorphic off one and agrees with the series throughout its right half-plane of convergence. [Mathlib number fields](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Basic.lean#L44-L46) [Mathlib Dedekind series](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/DedekindZeta.lean#L43-L48) [MIT Number Theory I, Lecture 19](https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf)",
+          "hypotheses": "For each number field, the conclusion applies to every complex function satisfying both continuation conditions and to a point only when its real part is strictly between zero and one and the function vanishes there.",
+          "reviewer": "site-review-mRL_S-u5jBeoK4XBuH9zVV6Opk-4yo6DyuBuFGFxWAY",
+          "scope": "The frozen question covers every finite extension of the rationals. The verified classical and Dirichlet statements give the case of the rationals and, through factorization into primitive Dirichlet L-functions, the case of finite abelian extensions of the rationals. The all-number-fields question remains open in the evidence reviewed. For a general field, its Dedekind zeta function can involve factors attached to higher-dimensional Artin representations. [MIT Number Theory I, Lecture 19, section 19.3](https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf) [Sutherland's verification report](https://math.mit.edu/~drew/grh/) [Trureturing declarations](https://github.com/the-omega-institute/trureturing/blob/bda2acaaabf47b40931c5d74ee54970ff96f9d8f/D5/S3/Zeros/GRH.lean#L16-L27)",
+          "source_statement": "At the pinned revision, the ERH section of Formal Conjectures, lines 104–126, states the question for the Dedekind zeta function of every number field, with both critical strip bounds strict. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Millennium/RiemannHypothesis.lean#L102-L126)"
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and uses its field, number field, Dedekind series and complex analysis definitions. The mathematical justification that the continuation exists uses Hecke's theorem. Uniqueness on the punctured plane uses the complex identity theorem. The original and shorter verification reports concern another family of declarations. This independent audit checks source and proposition correspondence by reading the frozen text. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Millennium/RiemannHypothesis.lean#L102-L126) [MIT Number Theory I, Lecture 19](https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf) [Original verification](https://math.mit.edu/~drew/grh/) [Shorter verification](https://math.mit.edu/~drew/shortgrh/)",
+        "domains": "The outer variable is a field finite over the rationals with no restriction on degree, normality, or Galois group. The function and zero range over the complex numbers. The series agreement ranges over the open half-plane of real part greater than one, and holomorphy ranges over the plane punctured at the point one.",
+        "evidence": {
+          "audit_sha256": "b3ea966a8dc8593a3d0189550f47c2dca8502c873db8c4fee7aa31072d0584d5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6c541468a7f839ca75e2947493099be63046ba2080d87741eafcd20402db1f93"
+        },
+        "nonvacuity": "Hecke's continuation theorem supplies a meromorphic Dedekind zeta function with a single simple pole at one for every number field. Assigning any complex value at the pole gives a total function satisfying the antecedent. The identity theorem on the connected punctured plane makes all choices agree at every point tested by the conclusion. [MIT Number Theory I, Lecture 19, Remark 19.13](https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf)",
+        "preparer": "site-publication-8b753429e4b1e5812d58f21e3edd165553c221c8",
+        "reviewer": "site-review-mRL_S-u5jBeoK4XBuH9zVV6Opk-4yo6DyuBuFGFxWAY",
+        "source_sha256": "489501c9c76813f4f427b846738c54c2987428ed32a7920be8d3314e7f6a234e",
+        "target_digest": "ad9078e5f1f7356eaf4762d50b29d0604ef20922ce3ac043a857dc66513517da"
+      },
       "source": {
         "authors": [
           "The Formal Conjectures Authors"
@@ -34,7 +58,7 @@
         "revision": "8b753429e4b1e5812d58f21e3edd165553c221c8",
         "sha256": "489501c9c76813f4f427b846738c54c2987428ed32a7920be8d3314e7f6a234e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ad9078e5f1f7356eaf4762d50b29d0604ef20922ce3ac043a857dc66513517da"
     }
   }

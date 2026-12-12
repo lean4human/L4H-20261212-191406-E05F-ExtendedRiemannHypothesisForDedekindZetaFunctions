@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every number field $K$",
+      "id": "all-number-fields",
+      "lean_fragment": "∀ (K : Type*) [Field K] [NumberField K],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $\\operatorname{Re}(s)>1$, the Dedekind zeta series sums $(N\\mathfrak a)^{-s}$ over the nonzero integral ideals $\\mathfrak a$ of the ring of integers of $K$, where $N\\mathfrak a$ is the absolute ideal norm.",
+      "id": "dedekind-series",
+      "lean_fragment": "∀ s : ℂ, 1 < s.re → Z s = NumberField.dedekindZeta K s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its continuation is holomorphic on $\\mathbb{C}\\setminus\\{1\\}$ and agrees with the series on $\\operatorname{Re}(s)>1$.",
+      "id": "analytic-continuation",
+      "lean_fragment": "∀ Z : ℂ → ℂ,\n    (DifferentiableOn ℂ Z ({1}ᶜ : Set ℂ) ∧\n      ∀ s : ℂ, 1 < s.re → Z s = NumberField.dedekindZeta K s) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in the critical strip $0<\\operatorname{Re}(s)<1$",
+      "id": "open-critical-strip",
+      "lean_fragment": "∀ s : ℂ, 0 < s.re → s.re < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does every zero $s$ of its Dedekind zeta function $\\zeta_K$ in the critical strip $0<\\operatorname{Re}(s)<1$ satisfy $\\operatorname{Re}(s)=\\tfrac12$?",
+      "id": "zeros-on-critical-line",
+      "lean_fragment": "∀ s : ℂ, 0 < s.re → s.re < 1 → Z s = 0 → s.re = (1 : ℝ) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b753429e4b1e5812d58f21e3edd165553c221c8",
+  "reading": {
+    "en": {
+      "contribution": "This entry gives one precise proposition for every number field. It specifies the function by its convergent series and analytic continuation, then asks whether every zero in the open critical strip has real part one half.",
+      "credit": "Riemann's original conjecture concerned the classical zeta function. The Formal Conjectures Authors supplied the cited number field formulation, whose first proposer remains unverified. Levent Alpöge with Claude proved the classical and Dirichlet character statements, and Andrew Sutherland documented independent machine checks of their scope.",
+      "motivation": "The Dedekind zeta function packages how ideals in a number field are distributed by their norms. Locating its zeros would sharpen estimates for the distribution of prime ideals, including the error terms in effective versions of the Chebotarev density theorem.",
+      "statement": "For every number field $K$, does every zero $s$ of its Dedekind zeta function $\\zeta_K$ in the critical strip $0<\\operatorname{Re}(s)<1$ satisfy $\\operatorname{Re}(s)=\\tfrac12$? Here $\\zeta_K$ is the analytic continuation of the Dedekind zeta series.",
+      "title": "Extended Riemann Hypothesis for Dedekind Zeta Functions"
+    },
+    "zh": {
+      "contribution": "本条目把所有数域纳入同一个命题。它用收敛级数及其解析延拓确定所用函数，并询问开临界带内每个零点的实部是否都等于二分之一。",
+      "credit": "黎曼原先提出的是经典泽塔函数的猜想。所引数域版由形式化猜想项目的作者表述，历史上的首倡者仍待核实。莱文特·阿尔波格与克劳德给出了经典版本和狄利克雷特征版本的证明，安德鲁·萨瑟兰记录了独立机器核验的范围。",
+      "motivation": "戴德金泽塔函数把数域中的理想按范数汇集起来。确定其零点的位置有助于改进素理想分布的估计，例如有效切博塔廖夫密度定理中的误差界。",
+      "statement": "对每个数域 $K$，其 Dedekind ζ 函数 $\\zeta_K$ 在临界带 $0<\\operatorname{Re}(s)<1$ 中的每个零点 $s$，是否都满足 $\\operatorname{Re}(s)=\\tfrac12$？这里的 $\\zeta_K$ 是 Dedekind ζ 级数的解析延拓。",
+      "title": "广义黎曼猜想（数域版）"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-191406-E05F-ExtendedRiemannHypothesisForDedekindZetaFunctions",
+  "review_scope": {
+    "boundary_cases": "The open critical strip excludes both vertical boundary lines. In particular, the pole at the point one is never evaluated by the zero test. The holomorphy condition still includes every other point of real part one. Both continuation conditions leave the assigned value at the pole free.",
+    "correspondence": {
+      "conclusion": "Every such zero has real part one half, with no condition on its imaginary part or multiplicity.",
+      "correspondence": "Universally close the field parameter in extended_riemann_hypothesis and unfold ExtendedRiemannHypothesis and IsDedekindZeta. The resulting quantifiers, conjunction and implications are the ones in wishpool_target_prop. The explicit real type annotation on one half agrees with the real-valued real part.",
+      "definitions": "Mathlib's NumberField class specifies characteristic zero and finite dimension over the rationals. Its Dedekind zeta series counts integral ideals by absolute norm. The candidate represents the analytic continuation by a complex function that is holomorphic off one and agrees with the series throughout its right half-plane of convergence. [Mathlib number fields](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Basic.lean#L44-L46) [Mathlib Dedekind series](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/DedekindZeta.lean#L43-L48) [MIT Number Theory I, Lecture 19](https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf)",
+      "hypotheses": "For each number field, the conclusion applies to every complex function satisfying both continuation conditions and to a point only when its real part is strictly between zero and one and the function vanishes there.",
+      "reviewer": "site-review-mRL_S-u5jBeoK4XBuH9zVV6Opk-4yo6DyuBuFGFxWAY",
+      "scope": "The frozen question covers every finite extension of the rationals. The verified classical and Dirichlet statements give the case of the rationals and, through factorization into primitive Dirichlet L-functions, the case of finite abelian extensions of the rationals. The all-number-fields question remains open in the evidence reviewed. For a general field, its Dedekind zeta function can involve factors attached to higher-dimensional Artin representations. [MIT Number Theory I, Lecture 19, section 19.3](https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf) [Sutherland's verification report](https://math.mit.edu/~drew/grh/) [Trureturing declarations](https://github.com/the-omega-institute/trureturing/blob/bda2acaaabf47b40931c5d74ee54970ff96f9d8f/D5/S3/Zeros/GRH.lean#L16-L27)",
+      "source_statement": "At the pinned revision, the ERH section of Formal Conjectures, lines 104–126, states the question for the Dedekind zeta function of every number field, with both critical strip bounds strict. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Millennium/RiemannHypothesis.lean#L102-L126)"
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and uses its field, number field, Dedekind series and complex analysis definitions. The mathematical justification that the continuation exists uses Hecke's theorem. Uniqueness on the punctured plane uses the complex identity theorem. The original and shorter verification reports concern another family of declarations. This independent audit checks source and proposition correspondence by reading the frozen text. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Millennium/RiemannHypothesis.lean#L102-L126) [MIT Number Theory I, Lecture 19](https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf) [Original verification](https://math.mit.edu/~drew/grh/) [Shorter verification](https://math.mit.edu/~drew/shortgrh/)",
+    "domains": "The outer variable is a field finite over the rationals with no restriction on degree, normality, or Galois group. The function and zero range over the complex numbers. The series agreement ranges over the open half-plane of real part greater than one, and holomorphy ranges over the plane punctured at the point one.",
+    "nonvacuity": "Hecke's continuation theorem supplies a meromorphic Dedekind zeta function with a single simple pole at one for every number field. Assigning any complex value at the pole gives a total function satisfying the antecedent. The identity theorem on the connected punctured plane makes all choices agree at every point tested by the conclusion. [MIT Number Theory I, Lecture 19, Remark 19.13](https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf)",
+    "preparer": "site-publication-8b753429e4b1e5812d58f21e3edd165553c221c8",
+    "reviewer": "site-review-mRL_S-u5jBeoK4XBuH9zVV6Opk-4yo6DyuBuFGFxWAY",
+    "source_sha256": "489501c9c76813f4f427b846738c54c2987428ed32a7920be8d3314e7f6a234e",
+    "target_digest": "ad9078e5f1f7356eaf4762d50b29d0604ef20922ce3ac043a857dc66513517da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "The Formal Conjectures Authors"
+    ],
+    "locator": "Riemann Hypothesis and its generalizations, namespace ERH, extended_riemann_hypothesis, lines 120–126, with the definitions at lines 104–118.",
+    "path": "README.md",
+    "prior_credit": "The Formal Conjectures Authors give the cited formulation. The first proposer of the all-number-fields conjecture has not been verified. Levent Alpöge with Claude supplied the related proof for Dirichlet L-functions and classical Riemann zeta.",
+    "revision": "8b753429e4b1e5812d58f21e3edd165553c221c8",
+    "sha256": "489501c9c76813f4f427b846738c54c2987428ed32a7920be8d3314e7f6a234e"
+  },
+  "source_digest": "489501c9c76813f4f427b846738c54c2987428ed32a7920be8d3314e7f6a234e",
+  "sources": {
+    "README.md": {
+      "sha256": "489501c9c76813f4f427b846738c54c2987428ed32a7920be8d3314e7f6a234e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (K : Type*) [Field K] [NumberField K],\n  ∀ Z : ℂ → ℂ,\n    (DifferentiableOn ℂ Z ({1}ᶜ : Set ℂ) ∧\n      ∀ s : ℂ, 1 < s.re → Z s = NumberField.dedekindZeta K s) →\n    ∀ s : ℂ, 0 < s.re → s.re < 1 → Z s = 0 → s.re = (1 : ℝ) / 2\n)\n",
+    "state": "preparing",
+    "target_digest": "ad9078e5f1f7356eaf4762d50b29d0604ef20922ce3ac043a857dc66513517da"
+  },
+  "target_id": "proposition"
+}

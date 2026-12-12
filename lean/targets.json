@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-191406-E05F-ExtendedRiemannHypothesisForDedekindZetaFunctions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every number field $K$, does every zero $s$ of its Dedekind zeta function $\\zeta_K$ in the critical strip $0<\\operatorname{Re}(s)<1$ satisfy $\\operatorname{Re}(s)=\\tfrac12$? Here $\\zeta_K$ is the analytic continuation of the Dedekind zeta series.",
+          "title": "Extended Riemann Hypothesis for Dedekind Zeta Functions",
+          "value": "The target makes the critical strip and the quantifier over all number fields explicit. It gives a single statement to prove or refute."
+        },
+        "zh": {
+          "statement": "对每个数域 $K$，其 Dedekind ζ 函数 $\\zeta_K$ 在临界带 $0<\\operatorname{Re}(s)<1$ 中的每个零点 $s$，是否都满足 $\\operatorname{Re}(s)=\\tfrac12$？这里的 $\\zeta_K$ 是 Dedekind ζ 级数的解析延拓。",
+          "title": "广义黎曼猜想（数域版）",
+          "value": "该目标明确临界带和所有数域的量词，可用同一个命题验证肯定或否定答案。"
+        }
+      },
+      "source": {
+        "authors": [
+          "The Formal Conjectures Authors"
+        ],
+        "locator": "Riemann Hypothesis and its generalizations, namespace ERH, extended_riemann_hypothesis, lines 120–126, with the definitions at lines 104–118.",
+        "path": "README.md",
+        "prior_credit": "The Formal Conjectures Authors give the cited formulation. The first proposer of the all-number-fields conjecture has not been verified. Levent Alpöge with Claude supplied the related proof for Dirichlet L-functions and classical Riemann zeta.",
+        "revision": "b20689473927c0fe8e6cf4bbc6b716242d78709f",
+        "sha256": "1f39a506d4dc4c1631866e987963cae4af36c06232759a4a4e77a1acc2c5da8f"
+      },
+      "state": "preparing",
+      "target_digest": "ad9078e5f1f7356eaf4762d50b29d0604ef20922ce3ac043a857dc66513517da"
+    }
+  }
 }

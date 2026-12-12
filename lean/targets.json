@@ -31,8 +31,8 @@
         "locator": "Riemann Hypothesis and its generalizations, namespace ERH, extended_riemann_hypothesis, lines 120–126, with the definitions at lines 104–118.",
         "path": "README.md",
         "prior_credit": "The Formal Conjectures Authors give the cited formulation. The first proposer of the all-number-fields conjecture has not been verified. Levent Alpöge with Claude supplied the related proof for Dirichlet L-functions and classical Riemann zeta.",
-        "revision": "b20689473927c0fe8e6cf4bbc6b716242d78709f",
-        "sha256": "1f39a506d4dc4c1631866e987963cae4af36c06232759a4a4e77a1acc2c5da8f"
+        "revision": "8b753429e4b1e5812d58f21e3edd165553c221c8",
+        "sha256": "489501c9c76813f4f427b846738c54c2987428ed32a7920be8d3314e7f6a234e"
       },
       "state": "preparing",
       "target_digest": "ad9078e5f1f7356eaf4762d50b29d0604ef20922ce3ac043a857dc66513517da"
